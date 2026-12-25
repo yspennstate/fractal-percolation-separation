@@ -1,0 +1,9 @@
+# Removed clusters in planar fractal percolation have disjoint closures
+
+Yitzchak Shmalo
+
+## Abstract
+
+In planar fractal percolation every square is cut into N² squares, each kept with probability p, and this is repeated inside the kept squares. The removed squares form clusters according to whether they share pieces of their sides. We prove that for every N ≥ 2 and every p∈(0,1), almost surely any two distinct clusters have disjoint closures. In particular their outer boundaries never touch, which was asked by Liu and Zhuang. It follows that for every p ≥ p_c, including p=p_c, the limit set contains a topological Sierpiński carpet with positive probability, and almost surely when it is not empty. The proof of separation uses no information on the phase diagram. It compares connections that need small squares inside a region with connections that need small squares outside it, and removes the remaining contacts by a bounded change of the configuration.
+
+Paper: [fractal-percolation-separation.pdf](fractal-percolation-separation.pdf)
