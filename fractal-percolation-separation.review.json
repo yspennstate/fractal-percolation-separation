@@ -1,0 +1,309 @@
+{
+ "source": "3b5e846aeefc1ef6a0725d52814011942e7be642f0b910fe3cbbc315b0b5bd45",
+ "items": {
+  "70:target-row-6@def:cluster": {
+   "row": 6,
+   "reason": "The cluster letter and its adjacency notions are the entry of this row."
+  },
+  "70:target-row-13@def:aR": {
+   "row": 13,
+   "reason": "The point, the scale and the rescaled square are the entry of this row."
+  },
+  "70:target-row-14@def:aR": {
+   "row": 14,
+   "reason": "The events and the half-side named at this place belong to this row."
+  },
+  "70:target-row-16@def:steer": {
+   "row": 16,
+   "reason": "The two lengths of the proposition are the entry of this row."
+  },
+  "70:target-row-20@def:V": {
+   "row": 20,
+   "reason": "The region letter of this row, defined in the linked passage."
+  },
+  "70:target-row-23@def:Ki": {
+   "row": 23,
+   "reason": "The two cluster letters of this row, defined in the linked passage."
+  },
+  "70:target-row-26@def:r": {
+   "row": 26,
+   "reason": "The level, the square and its neighbourhood are the entry of this row."
+  },
+  "70:target-row-27@def:B": {
+   "row": 27,
+   "reason": "The square called B in this row, defined in the linked passage."
+  },
+  "70:target-row-29@def:H": {
+   "row": 29,
+   "reason": "The set H of the square D is the entry of this row."
+  },
+  "70:target-row-31@def:port": {
+   "row": 31,
+   "reason": "The scale alpha and the ports are the entry of this row."
+  },
+  "70:target-row-32@def:access": {
+   "row": 32,
+   "reason": "The access event of a square is the entry of this row."
+  },
+  "70:target-row-34@def:Dn": {
+   "row": 34,
+   "reason": "The sequence of squares and the point z are the entry of this row."
+  },
+  "70:target-row-35@def:Dn": {
+   "row": 35,
+   "reason": "The auxiliary scale eta is the entry of this row."
+  },
+  "70:target-row-36@def:tests": {
+   "row": 36,
+   "reason": "The letters used in the two tests are the entry of this row."
+  },
+  "70:target-row-38@def:eps": {
+   "row": 38,
+   "reason": "The strips and their level bounds are the entry of this row."
+  },
+  "70:target-row-39@def:ZD": {
+   "row": 39,
+   "reason": "Access up to a level and the forced event are the entry of this row."
+  },
+  "70:target-row-41@def:lam": {
+   "row": 41,
+   "reason": "The ratio and the diameter of this row, defined in the linked passage."
+  },
+  "70:target-row-42@def:background": {
+   "row": 42,
+   "reason": "The split into background and other marks is the entry of this row."
+  },
+  "70:target-row-43@def:background": {
+   "row": 43,
+   "reason": "The two events of the resampling step are the entry of this row."
+  },
+  "70:target-row-44@def:L": {
+   "row": 44,
+   "reason": "The length and the constant of this row, defined in the linked passage."
+  },
+  "70:target-row-45@def:Ncal": {
+   "row": 45,
+   "reason": "The count written with a script N is the entry of this row."
+  },
+  "70:target-row-48@def:S": {
+   "row": 48,
+   "reason": "The frame and its letters are the entry of this row."
+  },
+  "70:target-row-50@def:Cstar": {
+   "row": 50,
+   "reason": "The square and the cluster around it are the entry of this row."
+  },
+  "70:target-row-53@def:Fill": {
+   "row": 53,
+   "reason": "The filled sets and their enumeration are the entry of this row."
+  },
+  "64:x@sec:two": {
+   "row": 0,
+   "reason": "A point of one half-side, a local letter of a single geometric step."
+  },
+  "64:W@sec:two": {
+   "row": 0,
+   "reason": "An arbitrary bounded set of the plane, a local letter of one sentence."
+  },
+  "70:A'": {
+   "row": 0,
+   "reason": "A second name for a marked square used only inside the proof of one lemma, introduced where it appears."
+  },
+  "70:\\one_A": {
+   "row": 0,
+   "reason": "The indicator of an event, standard notation explained where it appears."
+  },
+  "66:K_i@sec:exp": {
+   "row": 23,
+   "reason": "The clusters K one and K two of this row, written with a common index."
+  },
+  "66:\\mathcalF_1@sec:carpet": {
+   "row": 53,
+   "reason": "The first member of the enumerated maximal filled sets of this row."
+  },
+  "70:\\ZZ^2": {
+   "row": 0,
+   "reason": "The standard integer lattice of the plane, not special notation."
+  },
+  "70:\\RR^2": {
+   "row": 0,
+   "reason": "The standard real plane, not special notation of this paper."
+  },
+  "70:\\Pp": {
+   "row": 0,
+   "reason": "The probability of the model, standard probabilistic notation."
+  },
+  "70:\\Ee": {
+   "row": 0,
+   "reason": "The expectation of the model, standard probabilistic notation."
+  },
+  "70:\\cl": {
+   "row": 0,
+   "reason": "The closure of a set, standard topological notation."
+  },
+  "70:\\operatorname{int}": {
+   "row": 0,
+   "reason": "The interior of a set, standard topological notation."
+  },
+  "70:\\one": {
+   "row": 0,
+   "reason": "The standard indicator function of an event."
+  },
+  "70:\\one_{G_Q^c}": {
+   "row": 0,
+   "reason": "The standard indicator function of the complement of an event."
+  },
+  "70:\\one_{I_D}": {
+   "row": 0,
+   "reason": "The standard indicator function of the access event."
+  },
+  "70:\\mathrm{SLE}_\\kappa": {
+   "row": 0,
+   "reason": "Schramm-Loewner evolution, a standard name quoted in an open problem."
+  },
+  "70:\\kappa": {
+   "row": 0,
+   "reason": "The usual parameter of Schramm-Loewner evolution in an open problem."
+  },
+  "70:\\delta": {
+   "row": 0,
+   "reason": "An arbitrary positive number in a single local argument."
+  },
+  "70:C_v": {
+   "row": 0,
+   "reason": "A translate of a set indexed by a vector, local to one argument."
+  },
+  "70:d^2": {
+   "row": 0,
+   "reason": "The square of the distance d of one geometric inequality."
+  },
+  "70:a'": {
+   "row": 0,
+   "reason": "A second point of the same kind as the point a, local to one proof."
+  },
+  "70:j": {
+   "row": 0,
+   "reason": "A dummy index running over consecutive integers."
+  },
+  "70:i": {
+   "row": 0,
+   "reason": "A dummy integer index, bound where it occurs."
+  },
+  "70:D'": {
+   "row": 0,
+   "reason": "A second square of the same kind as D, local to one argument."
+  },
+  "70:b_1": {
+   "row": 0,
+   "reason": "A coordinate of a point in one elementary planar estimate."
+  },
+  "70:a_1": {
+   "row": 0,
+   "reason": "A coordinate of a point in one elementary planar estimate."
+  },
+  "70:b_2": {
+   "row": 0,
+   "reason": "A coordinate of a point in one elementary planar estimate."
+  },
+  "70:a_2": {
+   "row": 0,
+   "reason": "A coordinate of a point in one elementary planar estimate."
+  },
+  "70:x_1": {
+   "row": 0,
+   "reason": "A coordinate of a point in one elementary planar estimate."
+  },
+  "70:x_2": {
+   "row": 0,
+   "reason": "A coordinate of a point in one elementary planar estimate."
+  },
+  "70:j_1": {
+   "row": 0,
+   "reason": "An auxiliary extra vertex of a graph, local to one proof."
+  },
+  "70:j_2": {
+   "row": 0,
+   "reason": "An auxiliary extra vertex of a graph, local to one proof."
+  },
+  "70:i_1": {
+   "row": 0,
+   "reason": "An integer coordinate of a lattice square, local to one proof."
+  },
+  "70:i_2": {
+   "row": 0,
+   "reason": "An integer coordinate of a lattice square, local to one proof."
+  },
+  "70:N^2": {
+   "row": 1,
+   "reason": "The number of subsquares, a power of the integer N of this row."
+  },
+  "70:N^{-n}": {
+   "row": 3,
+   "reason": "The side length of a level n square, the entry of this row."
+  },
+  "70:N^{-m}": {
+   "row": 11,
+   "reason": "A scale, a power of N, used for the squares of this row."
+  },
+  "70:N^{-k}": {
+   "row": 13,
+   "reason": "The scale of the rescaled square listed in this row."
+  },
+  "70:N^{m_0}": {
+   "row": 18,
+   "reason": "A power of N with the exponent m zero of this row."
+  },
+  "70:N^{10k}": {
+   "row": 49,
+   "reason": "A power of N used in a counting bound next to this row."
+  },
+  "70:N^{-20k}": {
+   "row": 49,
+   "reason": "A power of N used in a counting bound next to this row."
+  },
+  "70:P_i": {
+   "row": 19,
+   "reason": "The two rectangles P one and P two of this row, with a common index."
+  },
+  "70:G_Q^c": {
+   "row": 22,
+   "reason": "The complement of the event G of the square Q in this row."
+  },
+  "70:D^{+3}": {
+   "row": 26,
+   "reason": "An enlargement of the square D, the notation of this row."
+  },
+  "70:D^{+1}": {
+   "row": 26,
+   "reason": "An enlargement of the square D, the notation of this row."
+  },
+  "70:D^{+1/4}": {
+   "row": 26,
+   "reason": "An enlargement of the square D, the notation of this row."
+  },
+  "70:H_{D_n}": {
+   "row": 29,
+   "reason": "The set H of this row, for the n-th square of the sequence."
+  },
+  "70:\\sigma_i": {
+   "row": 31,
+   "reason": "The two ports sigma of this row, written with a common index."
+  },
+  "70:\\Pp_\\beta": {
+   "row": 42,
+   "reason": "The law of the marks named beta in this row."
+  },
+  "70:p^{-L_0}": {
+   "row": 47,
+   "reason": "A power of the retention probability with the integer L zero of this row."
+  },
+  "70:\\mathcalF_2": {
+   "row": 53,
+   "reason": "The second member of the enumerated maximal filled sets of this row."
+  },
+  "70:\\pi^{-1}": {
+   "row": 54,
+   "reason": "The preimage under the quotient map of this row."
+  }
+ }
+}

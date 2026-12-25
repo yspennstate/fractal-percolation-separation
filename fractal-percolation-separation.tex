@@ -1,0 +1,1074 @@
+\pdfgentounicode=1
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\DisableLigatures[f]{encoding=*,family=*}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{array,longtable,booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks,pdftitle={Removed clusters in planar fractal percolation have disjoint closures},pdfauthor={Yitzchak Shmalo}]{hyperref}
+\usepackage[capitalise,noabbrev,nameinlink]{cleveref}
+\usepackage{needspace}
+\usepackage{placeins}
+
+\colorlet{glight}{black!10}
+\colorlet{gmid}{black!38}
+\colorlet{gdark}{black!70}
+\colorlet{cone}{cyan!55!blue!70!black}
+\colorlet{ctwo}{orange!85!black}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\providecommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\Pp}{\mathbb{P}}
+\newcommand{\Ee}{\mathbb{E}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\Sq}{\mathbb{S}^2}
+\newcommand{\Qs}{Q^{\ast}}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Fill}{Fill}
+
+\title{Removed clusters in planar fractal percolation\\ have disjoint closures}
+\author{Yitzchak Shmalo\thanks{\textit{Email address:} \texttt{yspennstate@gmail.com}}\thanks{Einstein Institute of
+Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of
+Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In planar fractal percolation every square is cut into $N^2$ squares, each kept with probability $p$, and this is
+repeated inside the kept squares. The removed squares form clusters according to whether they share pieces of their
+sides. We prove that for every $N\ge2$ and every $p\in(0,1)$, almost surely any two distinct clusters have disjoint
+closures. In particular their outer boundaries never touch, which was asked by Liu and Zhuang. It follows that for
+every $p\ge p_c$, including $p=p_c$, the limit set contains a topological Sierpi\'nski carpet with positive
+probability, and almost surely when it is not empty. The proof of separation uses no information on the phase
+diagram. It compares connections that need small squares inside a region with connections that need small squares
+outside it, and removes the remaining contacts by a bounded change of the configuration.
+\end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification.} Primary 60K35; Secondary 28A80, 54F65, 82B43.\\
+\textbf{Keywords.} Fractal percolation, Mandelbrot percolation, Sierpi\'nski carpet, cluster boundaries, critical
+percolation.
+
+\section{Introduction}\label{sec:intro}
+
+We prove that in planar fractal percolation two different clusters of removed squares never have touching closures,
+for every subdivision number and every retention probability, and we deduce that the limit set contains a
+Sierpi\'nski carpet at the critical value.
+
+\subsection{The model}
+\phantomsection\label{def:model}Fix an integer $N\ge2$ and a number $p\in(0,1)$, and write $q=1-p$. Let $Q=[0,1]^2$. The \emph{$N$-adic squares of
+level $n$} are the closed squares of side $N^{-n}$ with corners in $N^{-n}\ZZ^2$. The square $Q$ is kept at level
+$0$. Each kept square of level $n$ is divided into its $N^2$ subsquares of level $n+1$, and each of these is kept
+with probability $p$, independently of everything else. Let $F_n$ be the union of the kept squares of level $n$ and
+let\phantomsection\label{def:F}
+\[
+ F=\bigcap_{n\ge0}F_n .
+\]
+This is Mandelbrot's curdling process \cite{Mandelbrot}. \phantomsection\label{def:removed}A \emph{removed square} is a square that is not kept while
+all squares containing it at earlier levels are kept. Two removed squares are \emph{adjacent} if their boundaries
+share a segment of positive length, and a \emph{cluster} is the union of an equivalence class of removed squares
+under finite chains of adjacent squares. Following \cite{LZ}, the \emph{outer boundary} of a cluster $C$ is the
+boundary of the complement of the unbounded component of $\RR^2\setminus C$.\phantomsection\label{def:cluster}
+
+\subsection{What was known}
+\phantomsection\label{def:pc}Chayes, Chayes and Durrett \cite{CCD} showed that there is a critical value $p_c=p_c(N)<1$ with the following
+properties. For $p<p_c$ the set $F$ is almost surely totally disconnected, and for $p=p_c$, and hence for all
+$p\ge p_c$, with positive probability $F$ contains a connected set meeting both the left and the right side of $Q$.
+See also \cite{DekkingMeester,BromanCamia} for further information on the phases. Meester \cite{Meester} showed that
+for $p\ge p_c$ the set $F$ has path-connected components that are not single points, and the critical value is
+studied further in \cite{FalconerGrimmett,Don}.
+
+Liu and Zhuang \cite{LZ} study fractal percolation on the way to showing that Schramm--Loewner evolution with
+$\kappa$ close to $8$ contains a carpet. They prove that $F$ contains a carpet with positive probability for every
+$p>p_c$ \cite[Proposition 2.3]{LZ}, using the fact that for all but countably many $p$ the boundaries of distinct
+clusters almost surely do not intersect. They ask for the case $p=p_c$ \cite[Problem 8.1]{LZ} and for the
+separation of outer boundaries at every $p$ \cite[Problem 8.2]{LZ}. A related separation is known for Brownian loop
+soups: for intensities $c\in(0,1]$ the outer boundaries of the outermost clusters of loops are disjoint simple
+loops \cite{SheffieldWerner}.
+
+\subsection{Results}
+The first result is the separation of clusters and the second is its consequence for the carpet.
+
+\begin{theorem}\label{thm:sep}
+Let $N\ge2$ and $0<p<1$. Almost surely the closures of any two distinct clusters of removed squares are disjoint.
+In particular the outer boundaries of any two distinct clusters are disjoint.
+\end{theorem}
+
+In words, two removed clusters never touch, not even at a limit of infinitely many small removed squares, so they
+stay at a positive distance from each other. The proof ends in \cref{sec:proofsep}.
+
+\phantomsection\label{def:topcarpet}A \emph{topological Sierpi\'nski carpet} is a set homeomorphic to the standard carpet, obtained from a square by
+removing the open middle square of side one third and repeating this in each of the eight remaining squares.
+
+\begin{theorem}\label{thm:carpet}
+Let $N\ge2$ and $p_c\le p\le1$. With positive probability $F$ contains a topological Sierpi\'nski carpet, and
+almost surely $F$ contains one if $F\ne\varnothing$.
+\end{theorem}
+
+\Cref{thm:sep} answers \cite[Problem 8.2]{LZ}, and \cref{thm:carpet} answers \cite[Problem 8.1]{LZ}.
+\Cref{fig:sample} shows a sample of the model with its largest clusters.
+
+\Cref{sec:marks} describes the clusters by independent marks, \cref{sec:two} separates two cases, and
+\cref{sec:exp,sec:scales,sec:bound,sec:erase} contain the four steps for the second case. \Cref{thm:sep} is proved in
+\cref{sec:proofsep} and \cref{thm:carpet} in \cref{sec:carpet}. \Cref{sec:num} has a numerical illustration and
+\cref{sec:open} lists open problems. The symbols are collected in the
+\hyperref[sec:notation]{table of notation} at the end.
+
+\subsection{Idea of the proof}
+It is convenient to mark every $N$-adic square independently with probability $q$, whether or not its ancestors are
+kept. The clusters are then the connected components of the union of marked squares, see \cref{sec:marks}. There
+are two cases, and they can be separated without knowing anything about $p_c$ (\cref{sec:two}): either all removed
+squares form a single cluster, or small squares can only form small chains. Only the second case needs work.
+The sketch that follows is carried out in \cref{sec:exp,sec:scales,sec:bound,sec:erase,sec:proofsep}.
+
+There we consider a square with two fixed rectangles attached to its left and right sides, and ask whether they are
+joined by marked squares. We ask this twice, once using only squares inside a smaller square $U$ and once using all
+squares. A region in which the small squares are decisive for one of these questions cannot be a region in which
+they are decisive for the other. Inserting a small rescaled copy of the whole experiment into any place where two
+separate clusters come close converts such a place into a region of this kind, at a bounded multiplicative cost
+that does not depend on the scale. This shows that the expected number of places where two separate clusters come
+close at scale $n$ is bounded uniformly in $n$ (\cref{sec:bound}). Contacts, if they exist, are such places at
+a positive fraction of all scales, so there are almost surely finitely many of them, and a change of boundedly many
+squares then removes a contact while keeping the number of near contacts bounded. This is impossible
+(\cref{sec:erase}).
+
+For \cref{thm:carpet} we apply \cref{thm:sep} in a larger square in which the eight neighbours of $Q$ are removed,
+collapse the filled clusters to points by Moore's theorem, and take a carpet in the resulting sphere that misses
+these countably many points (\cref{sec:carpet}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.48\textwidth]{figs/sample_n3.png}\hfill
+\includegraphics[width=0.48\textwidth]{figs/sample_n2.png}
+\caption{Samples of the construction with its largest clusters of removed squares shown in different shades. Left:
+$N=3$, $p=0.86$, six levels. Right: $N=2$, $p=0.92$, ten levels. The kept set is white. Clusters are computed from
+the squares removed up to the last level shown, where squares that share a side or a corner are put in one cluster, as
+\cref{lem:corner} allows in the limit.}
+\label{fig:sample}
+\end{figure}
+
+\section{Marked squares}\label{sec:marks}
+
+Give every $N$-adic square of positive level, anywhere in the plane, an independent \emph{mark} with probability
+$q=1-p$. The removed squares of the construction are the marked squares in $Q$ with no marked strict ancestor in
+$Q$, so this realizes the model; we use this coupling throughout.\phantomsection\label{def:mark} Two marked squares are
+\emph{linked} if they intersect, including at a single corner. A \emph{chain} is a finite sequence of marked squares
+in which consecutive ones are linked, and a \emph{component} is a maximal set of marked squares in which any two are
+joined by a chain.\phantomsection\label{def:chain}
+
+\begin{lemma}\label{lem:corner}
+Almost surely the following holds. For every $N$-adic point $v$, every quadrant at $v$ contains marked squares of
+arbitrarily small side with a corner at $v$. Consequently, within $Q$, the clusters of removed squares are exactly
+the unions of the components of marked squares, and the closures of two distinct clusters cannot meet at an
+$N$-adic point, including the corners of $Q$.
+\end{lemma}
+
+\begin{proof}
+The case of two squares meeting at a point is drawn in \cref{fig:corner}.
+The squares with a corner at $v$ in a fixed quadrant form a decreasing sequence, one for each level from some level
+on, and their marks are independent, so infinitely many of them are marked. There are countably many points $v$.
+
+Every marked square in $Q$ lies in a removed square, which is linked to it. So the union of a component of marked
+squares in $Q$ is the union of the removed squares in that component. Adjacent removed squares are linked.
+Conversely, suppose two removed squares $A$ and $B$ meet in a single point $v$. Then $v$ is a corner of both and they
+lie in opposite quadrants at $v$. Take a marked square $A'$ with a corner at $v$ in one of the other two quadrants,
+small compared with $A$ and $B$. The removed square containing $A'$ has interior disjoint from those of $A$ and $B$
+and contains the segments of the sides of $A'$ that lie on the sides of $A$ and of $B$. So it is adjacent to both,
+and linked removed squares belong to the same cluster.
+
+Finally, let $v$ be an $N$-adic point of $Q$, and in each quadrant at $v$ that lies in $Q$ choose a marked square
+with a corner at $v$. The chosen squares are linked to each other at $v$, so they lie in one cluster $C_v$, and their
+union contains a neighbourhood of $v$ in $Q$. If $v$ lies in the closure of a cluster $C$, then $C$ has points in that
+neighbourhood, so a removed square of $C$ meets one of the chosen squares. The two are then linked, and therefore
+$C=C_v$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.15]
+ \filldraw[fill=glight] (-2,-2) rectangle (0,0);
+ \filldraw[fill=glight] (0,0) rectangle (1.6,1.6);
+ \filldraw[fill=cone!55] (-0.5,0) rectangle (0,0.5);
+ \node at (-1,-1) {$A$};
+ \node at (0.8,0.8) {$B$};
+ \node[left] at (-0.5,0.25) {$A'$};
+ \fill (0,0) circle (1.6pt);
+ \node[below right] at (0,0) {$v$};
+\end{tikzpicture}
+\caption{Two removed squares $A$ and $B$ meeting only at $v$. A small marked square $A'$ with a corner at $v$ in one
+of the other quadrants lies in a removed square adjacent to both, so $A$ and $B$ belong to one cluster.}
+\label{fig:corner}
+\end{figure}
+
+\section{Two cases}\label{sec:two}
+
+Let $\Qs=[-1,1]^2$ and, for $m\ge1$, let $J_m=[-N^{-m},N^{-m}]^2$.\phantomsection\label{def:Jm} Note that $\Qs$ consists of four
+squares of level $0$, which carry no mark, and $J_m$ of four squares of level $m$. Consider the event $T_m$ that
+some chain of marked squares contained in $\Qs$ meets both $J_m$ and $\partial\Qs$. We distinguish
+\begin{itemize}
+\item[(I)] there is $m\ge1$ with $\Pp(T_m)<1$; \phantomsection\label{def:caseI}
+\item[(C)] $\Pp(T_m)=1$ for every $m\ge1$. \phantomsection\label{def:caseC}
+\end{itemize}
+
+For an $N$-adic point $a$ (a point with $N$-adic coordinates) and $R=N^{-k}$, the square $a+R\Qs$ is a union of
+$N$-adic squares, and the affine map $x\mapsto a+Rx$ takes $N$-adic squares of sufficiently high level in $\Qs$
+to $N$-adic squares in $a+R\Qs$. So events about marks of sufficiently small side have the same probability in
+$\Qs$ and in $a+R\Qs$.\phantomsection\label{def:aR}
+
+\subsection{Case (C): one cluster}
+
+In this case chains of arbitrarily small marked squares join a small square to the sides of a larger one, at
+every position and every scale. Laid end to end, they join any two marked squares.
+
+\begin{proposition}\label{prop:one}
+In case \textup{(C)} almost surely all removed squares of $Q$ belong to one cluster.
+\end{proposition}
+
+\begin{proof}
+For $K\ge1$ let $T_{m,K}$ be the event $T_m$ for chains of marked squares of level at least $K$. Forbidding the
+finitely many marks of level below $K$ in $\Qs$ has positive probability and is independent of the other marks, so
+$\Pp(T_{m,K})=1$ for all $K$. Cut $\partial\Qs$ into the eight closed halves of its four sides, and let $B_h$ be the
+event that for every $K$ some chain of level at least $K$ joins $J_m$ to the half-side $h$. Since
+$T_{m,K}$ decreases in $K$ and there are finitely many $h$, almost surely some $B_h$ occurs. Each $B_h$ is a tail
+event of the independent levels, so it has probability $0$ or $1$, and the eight have the same probability by the
+symmetries of the square, which preserve the $N$-adic grid. Hence $\Pp(B_h)=1$ for all eight. By the remark on
+scaling above, almost surely, for every $N$-adic point $a$, every $R=N^{-k}$ with $a+R\Qs\subset Q$, every $m$ and
+every half-side $h$ of $a+R\Qs$, there is a chain in $a+R\Qs$ from $a+RJ_m$ to $h$ made of squares as small as we
+like.
+
+\phantomsection\label{def:steer}We work on this event and on the one of \cref{lem:corner}. Let $M$ and $M'$ be marked squares in $Q$, let $b$ be an
+$N$-adic point inside $M'$, set $h_b=\dist_\infty(b,\partial Q)>0$, and let $a$ be an $N$-adic point inside $M$ with
+$|a-b|<h_b/2$. Here $|\cdot|$ is the Euclidean norm. We show that $M$ and $M'$ are joined by a chain of marked
+squares in $Q$.
+
+Suppose $a\ne b$, put $d=\|a-b\|_\infty$, and let $R$ be the largest power $N^{-k}$ with $R\le d/2$, so that
+$R>d/(2N)$. Then $a+R\Qs\subset Q$. After a symmetry of the square we may assume $b_1=a_1+d$ and
+$b_2=a_2+s$ with $0\le s\le d$. Choose $m$ so large that $a+RJ_m\subset M$, and take a chain in $a+R\Qs$ from
+$a+RJ_m$ to the upper half $\{a_1+R\}\times[a_2,a_2+R]$ of the right side, see \cref{fig:steer}. Its first square is
+linked to $M$. Let $x$ be a point of the half-side in its last square. Then $|x_1-b_1|=d-R$ and
+$|x_2-b_2|\le\max(s,R)$. If $s\ge R$,
+\[
+ |x-b|^2\le(d-R)^2+s^2=|a-b|^2-R(2d-R)\le|a-b|^2-dR,
+\]
+and if $s<R$,
+\[
+ |x-b|^2\le(d-R)^2+R^2=d^2-2R(d-R)\le|a-b|^2-dR.
+\]
+Since $dR>d^2/(2N)\ge|a-b|^2/(4N)$, we get $|x-b|\le\lambda_N|a-b|$ with $\lambda_N=\sqrt{1-1/(4N)}<1$.
+\phantomsection\label{def:lambdaN} Now choose an $N$-adic point $a'$ inside the last square of the chain with
+$|a'-x|\le\frac12(1-\lambda_N)|a-b|$. Then $|a'-b|\le\frac12(1+\lambda_N)|a-b|$, so the hypotheses hold again with
+$a'$ and the last square of the chain in place of $a$ and $M$. After finitely many steps the point $a$ lies inside
+$M'$, and then $M'$ is linked to the last square.
+
+To finish, note that almost surely every open set in $Q$ contains a marked square. Take two marked squares in $Q$
+with $N$-adic points $a_0$ and $a_\ell$ inside them, and let $e>0$ be the distance from the segment between these
+points to $\partial Q$. Subdivide the segment into pieces shorter than $e/8$, and replace each intermediate endpoint
+by an $N$-adic point, inside a marked square, within $e/16$ of it. Consecutive points are less than $e/4$ apart and
+each is at distance at least $15e/16$ from $\partial Q$, so the previous paragraph joins the consecutive squares.
+Hence all marked squares of $Q$ are in one component, and by \cref{lem:corner} all removed squares are in one
+cluster.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.0]
+ \draw[gdark] (-2,-2) rectangle (2,2);
+ \node[below right] at (-2,-2) {$a+R\Qs$};
+ \fill[gmid] (-0.22,-0.22) rectangle (0.22,0.22);
+ \node[left] at (-0.25,0) {$a+RJ_m$};
+ \draw[very thick,cone] (2,0) -- (2,2);
+ \node[right] at (2.05,1.8) {half-side};
+ \foreach \x/\y/\s in {0.1/0.05/0.3, 0.4/0.3/0.25, 0.62/0.5/0.35, 0.95/0.62/0.3, 1.25/0.55/0.22, 1.45/0.7/0.3, 1.74/0.86/0.26}
+   \draw[fill=glight] (\x,\y) rectangle (\x+\s,\y+\s);
+ \fill (0,0) circle (1.4pt) node[below] {$a$};
+ \fill (2,1.0) circle (1.4pt) node[right] {$x$};
+ \fill (3.6,1.35) circle (1.4pt) node[right] {$b$};
+ \draw[dashed] (0,0) -- (3.6,1.35);
+ \draw[dashed] (2,1.0) -- (3.6,1.35);
+\end{tikzpicture}
+\caption{One step in the proof of \cref{prop:one}. A chain from the small square at $a$ to the half-side of
+$a+R\Qs$ facing $b$ ends at a point $x$ closer to $b$ by the factor $\lambda_N$.}
+\label{fig:steer}
+\end{figure}
+
+\subsection{Case (I): small squares make small chains}
+
+\begin{lemma}\label{lem:small}
+In case \textup{(I)}, almost surely, for every bounded set $W\subset\RR^2$, the supremum of the diameters of chains of
+marked squares of level at least $K$ contained in $W$ tends to $0$ as $K\to\infty$.
+\end{lemma}
+
+\begin{proof}
+Let $m$ be as in (I). The event that for every $K$ there is a chain of level at least $K$ in $\Qs$ meeting $J_m$
+and $\partial\Qs$ is a tail event of probability less than $1$, hence $0$. By the scaling remark the same holds
+for $a+RJ_m$ and $a+R\Qs$. Fix $\varepsilon>0$ and $R=N^{-k}<\varepsilon/4$, and cover $W$ by finitely many squares
+$a+RJ_m$ with $a\in RN^{-m}\ZZ^2$. A chain of diameter at least $\varepsilon$ meeting $a+RJ_m$ has a point outside
+$a+R\Qs$. If its squares are of level larger than $k+m$, each lies either inside $a+R\Qs$ or has interior disjoint
+from it, and following the chain from a square meeting $a+RJ_m$ up to the last square before the first one outside
+gives a chain in $a+R\Qs$ from $a+RJ_m$ to $\partial(a+R\Qs)$. For large $K$ there is none.
+\end{proof}
+
+It follows that in a bounded set only finitely many components, formed from any subfamily of the marked squares,
+have diameter larger than a given positive number, since each of them contains a square of level below a fixed bound.
+
+\begin{remark}\label{rem:phase}
+If case \textup{(C)} occurs, \cref{prop:one} gives a chain of removed squares from the bottom side of $Q$ to the top
+side, and the union of their interiors and shared segments, with the parts of the boundary of $Q$ they cover, is a
+connected set from bottom to top that misses $F$. So $F$ cannot cross from left to right. Hence case \textup{(I)}
+holds whenever $F$ crosses with positive probability, in particular for all $p\in[p_c,1)$ by \cite{CCD}.
+\end{remark}
+
+\Cref{prop:one} proves \cref{thm:sep} in case (C), since then there is only one cluster. \textbf{From here to the end
+of \cref{sec:proofsep} we assume case (I).}
+
+\section{The two connection experiments}\label{sec:exp}
+This section defines the two connection questions that are compared in the rest of the proof, first for one large
+square and then near a small one.
+
+\subsection{The squares}
+Let $k_0$ be the least integer with $N^{k_0}\ge4$ and put $s=N^{-k_0}$. Let $m_0$ be the least integer with
+$N^{m_0}\ge8$, put $w=sN^{-m_0}$, and let $b$ be either $s$ or $0$.\phantomsection\label{def:s} Set $U=[s,2s]\times[b,b+s]$, a
+square of level $k_0$, let $t_0=b+\lfloor N^{m_0}/2\rfloor w$, and let $T=[t_0,t_0+w]$. The \emph{terminals} are the
+rectangles $P_1=[0,s]\times T$ and $P_2=[2s,1]\times T$, which meet $U$ only along its sides, see \cref{fig:exp}.
+They are unions of squares of level $k_0+m_0$. The case $b=s$ is used for clusters that touch inside $Q$, and the case
+$b=0$ for clusters that touch on the bottom side. The \emph{target} is
+\[
+ V=\begin{cases}(\tfrac54s,\tfrac74s)\times(b+\tfrac s4,b+\tfrac{3s}4), & b=s,\\[2pt] (\tfrac54s,\tfrac74s)\times\{0\}, & b=0.\end{cases}
+\]\phantomsection\label{def:V}
+
+We keep the marks of all squares of positive level in $Q$ except those with area on both sides of $\partial U$, which
+we declare unmarked; there are finitely many. In the \emph{full graph} the vertices are $P_1$, $P_2$, which are
+always present, and the marked squares of $Q$. In the \emph{inner graph} they are $P_1$, $P_2$ and the marked squares
+contained in $U$. Vertices are adjacent when they intersect.\phantomsection\label{def:graphs} Let $G_U$ and $G_Q$ be the events that
+$P_1$ and $P_2$ are joined by a path in the inner graph and in the full graph, and let $G_{Q,M}$ be the latter event
+using only marks of level at most $M$. Let $K_i$ be the union of the vertices of the inner component of
+$P_i$.\phantomsection\label{def:Ki} Finally let\phantomsection\label{def:delta}
+\[
+ \delta_M=\Pp(G_U\setminus G_{Q,M}).
+\]
+Every $\delta_M$ is positive: leave all allowed squares up to level $M$ unmarked and mark all squares of one higher
+level inside $U$. Also $\delta_M$ is nonincreasing and tends to $0$, since a path in the inner graph is also a path in
+the full graph and uses finitely many levels.
+
+The aim of \crefrange{sec:exp}{sec:erase} is
+\begin{equation}\label{eq:target}
+ \Pp\bigl(G_Q^c\cap\{\cl{K_1}\cap\cl{K_2}\cap V\ne\varnothing\}\bigr)=0 .
+\end{equation}
+Points of $\cl{K_1}\cap\cl{K_2}\cap V$ are called \emph{contacts}.\phantomsection\label{def:contact}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=6]
+ \draw[gdark] (0,0) rectangle (1,1);
+ \draw[fill=glight] (0.25,0.25) rectangle (0.5,0.5);
+ \draw[dashed] (0.3125,0.3125) rectangle (0.4375,0.4375);
+ \draw[fill=cone!60] (0,0.375) rectangle (0.25,0.40625);
+ \draw[fill=ctwo!60] (0.5,0.375) rectangle (1,0.40625);
+ \node at (0.11,0.44) {$P_1$};
+ \node at (0.75,0.44) {$P_2$};
+ \node at (0.375,0.47) {$U$};
+ \node at (0.375,0.34) {$V$};
+ \node[below left] at (1,1) {$Q$};
+\end{tikzpicture}
+\caption{The experiment for $N=2$ and $b=s=1/4$. The inner graph uses the two terminals and the marked squares
+inside $U$; the full graph uses all marked squares.}
+\label{fig:exp}
+\end{figure}
+
+\subsection{The neighbourhood of a small square}
+Fix a level $n$, put $r=N^{-n}$, and let $D$ be a square of level $n$ meeting $V$.\phantomsection\label{def:r} For $u>0$ let
+$D^{+u}$ be the set of points of $Q$ within $\ell^\infty$ distance $ur$ of $D$. We take $n$ so large that
+$D^{+3}\subset U$ for every such $D$; when $b=0$ these $D$ lie in the bottom row. Let $B=D^{+1}$, which consists of
+$3\times3$ squares of level $n$, or $3\times2$ when $b=0$.\phantomsection\label{def:B}
+
+A square of level $n$ in $B$ is \emph{occupied} if it lies in a marked square of level smaller than $n$, and
+\emph{free} otherwise.\phantomsection\label{def:occupied} Occupation depends only on the level-$(n-1)$ square containing it, and $B$
+meets at most two level-$(n-1)$ columns and at most two level-$(n-1)$ rows. So the occupied part of $B$ is cut out by
+at most one vertical and one horizontal line. When there are occupied squares, their covering marked squares meet
+pairwise, hence form part of one component. If $D$ is free, let $H=H_D$ be the closed union of the free squares of
+$B$ joined to $D$ through free squares sharing sides.\phantomsection\label{def:H} Then $H$ is a rectangle or an L-shaped hexagon, see \cref{fig:nbhd}.
+Two different free parts of $B$ are diagonally opposite and meet only at a point that also belongs to the occupied
+part, and if there are occupied squares then each free part shares a whole side of a square with the occupied part.
+When $b=0$ both rows of $B$ lie in one level-$(n-1)$ row, so $H$ is a rectangle with its base on the bottom side.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.62]
+ \draw[gdark] (-3,-3) rectangle (4,4);
+ \draw[dashed] (-1,-1) rectangle (2,2);
+ \foreach \x in {0,1} {\draw[gmid] (\x,-1)--(\x,2); \draw[gmid] (-1,\x)--(2,\x);}
+ \draw[cone,thick] (-0.25,-0.25) rectangle (1.25,1.25);
+ \filldraw[fill=glight,thick] (0,0) rectangle (1,1);
+ \node at (0.5,0.5) {$D$};
+ \node at (1.55,1.6) {$B$};
+ \node at (0.5,-0.62) {\small $D^{+1/4}$};
+ \node at (3.2,3.4) {$D^{+3}$};
+ \begin{scope}[shift={(6.3,-1.2)},scale=1.45]
+  \filldraw[fill=gmid] (2,2) rectangle (3,3);
+  \draw[fill=glight] (0,0)--(3,0)--(3,2)--(2,2)--(2,3)--(0,3)--cycle;
+  \foreach \x in {1,2} {\draw[gmid] (\x,0)--(\x,3); \draw[gmid] (0,\x)--(3,\x);}
+  \draw[thick] (0,0)--(3,0)--(3,2)--(2,2)--(2,3)--(0,3)--cycle;
+  \node at (1.5,1.5) {$D$};
+  \node at (0.5,2.5) {$H$};
+  \filldraw[fill=cone!55] (-0.55,1.25) rectangle (0,1.8);
+  \filldraw[fill=ctwo!55] (2.2,-0.55) rectangle (2.75,0);
+  \draw[cone,line width=2.4pt] (0,1.33)--(0,1.67);
+  \draw[ctwo,line width=2.4pt] (2.33,0)--(2.67,0);
+  \node[left] at (-0.55,1.5) {$\sigma_1$};
+  \node[below] at (2.5,-0.55) {$\sigma_2$};
+ \end{scope}
+\end{tikzpicture}
+\caption{Left: a square $D$ of level $n$ and its neighbourhoods $D^{+1/4}$, $B=D^{+1}$ and $D^{+3}$. Right: a
+possible shape of $B$. The dark square is occupied, the light region $H$ is the free part containing $D$, and two
+ports $\sigma_1$, $\sigma_2$ lie on the boundary of $H$, each covered by a marked square outside.}
+\label{fig:nbhd}
+\end{figure}
+
+The \emph{inside variables} of $D$ are the marks of squares of level at least $n$ contained in $H$; all other marks
+are \emph{exterior}.\phantomsection\label{def:inside} Occupation, and therefore $H$, depends only on exterior marks.
+
+Fix $\alpha=N^{-l}\le 1/3$, to be chosen. A \emph{port} of $H$ is a segment of length $\alpha r$ with endpoints in
+$\alpha r\ZZ^2$ that satisfies three conditions. It lies in a side of a level-$n$ square, on $\partial H$ and not on
+$\partial Q$. Its distance from the endpoints of that side is at least $\alpha r$. It is contained in a marked exterior
+square of the inner graph.\phantomsection\label{def:port} The square $D$ has \emph{access}, an event we call $I_D$,
+if $D$ is free and two connections exist in the inner graph restricted to exterior squares. One joins $P_1$ to a
+square containing a port $\sigma_1$, the other joins $P_2$ to a square containing a port $\sigma_2$, and
+$\dist_\infty(\sigma_1,\sigma_2)\ge\alpha r$.\phantomsection\label{def:access} Let
+\begin{equation}\label{eq:Wn}
+ W_n=\one_{G_Q^c}\sum_D\one_{I_D},
+\end{equation}
+where $\one_A$ is the indicator of the event $A$ and the sum is over the squares $D$ of level $n$ meeting $V$. See \cref{fig:local}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.25]
+ \fill[gmid] (2,0) rectangle (3,1);
+ \draw[gdark] (0,0) grid (3,3);
+ \draw[very thick,gdark] (0,0) -- (2,0) -- (2,1) -- (3,1) -- (3,3) -- (0,3) -- cycle;
+ \node at (1.5,1.5) {$D$};
+ \node at (0.5,2.5) {$H$};
+ \node at (2.5,0.5) {occ.};
+ \draw[line width=2.4pt,cone] (0,1.3) -- (0,1.7);
+ \draw[line width=2.4pt,ctwo] (3,2.3) -- (3,2.7);
+ \draw[fill=cone!35] (-0.9,1.1) rectangle (0,2.0);
+ \draw[fill=ctwo!35] (3,2.0) rectangle (3.9,2.9);
+ \draw[cone,thick] (-0.45,1.55) -- (-1.7,1.55) node[left,text=black] {to $P_1$};
+ \draw[ctwo,thick] (3.45,2.45) -- (4.7,2.45) node[right,text=black] {to $P_2$};
+\end{tikzpicture}
+\caption{The square $B$ around $D$, one occupied square, the free part $H$ (thick outline) and two ports with the
+exterior squares covering them. The coloured squares carry the connections to the terminals.}
+\label{fig:local}
+\end{figure}
+
+\section{Contacts are seen at half of all scales}\label{sec:scales}
+A contact between two clusters has to show itself in one of the two experiments, and not only at rare scales. The
+next lemma makes this precise.
+
+\phantomsection\label{def:Dn}\begin{lemma}\label{lem:scales}
+There are $\alpha=N^{-l}$ and $\eta=N^{-j}\le1/16$ such that almost surely, on $G_Q^c$, every contact $z$ has a
+nested sequence of squares $D_n\ni z$ of level $n$ such that, for a set of levels $n$ of lower density at least
+$1/2$,
+\begin{enumerate}
+\item[(a)] $I_{D_n}$ holds, and
+\item[(b)] if all marks of squares of levels $n,\dots,n+j$ contained in $H_{D_n}$ are removed, $z$ is no longer a
+contact.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We discard the null events on which \cref{lem:corner} or \cref{lem:small} fails in one of countably many squares.
+By \cref{lem:corner} a contact is not an $N$-adic point. At each large level $n$ some square of level $n$ containing
+$z$ is free, for otherwise the covering marked squares contain $z$, form one component and cover a neighbourhood of
+$z$, so that $P_1$ and $P_2$ would be joined. A square inside an occupied square is occupied, so the free squares
+containing $z$ form a tree closed under taking parents, and by K\H onig's lemma there is a nested sequence $D_n\ni z$
+of free squares. Since $z$ lies on at most one grid line, every square of level $n$ containing $z$ is either in
+$H_{D_n}$ or occupied.
+
+\phantomsection\label{def:tests}We describe two tests for a fixed $D=D_n$, with $r=N^{-n}$.
+
+\emph{Test 1.} Let $A$ be the closure of $D^{+3}\setminus B$. Take any set $S$ of squares of level $n$ in $A$ and
+consider the graph of marked squares of level at least $n$ in $A$ together with the squares of $S$. For every such
+$S$ and every component of this graph of diameter at least $r$ that meets a side $e$ of a level-$n$ square on
+$\partial B$ facing $A$, some square of the component contains a segment of $e$ of the form used for ports. A side
+met only at an endpoint is still met in positive length, because an endpoint is an $N$-adic point and
+\cref{lem:corner} gives small marked squares in the quadrant of $A$ along $e$. By \cref{lem:small} there are
+finitely many components for each $S$, and there are finitely many $S$ and $e$. So the probability that the test
+fails tends to $0$ as $\alpha\to0$, uniformly over $n$ and $D$: in rescaled coordinates there are only two shapes,
+according to whether $D$ touches the bottom.
+
+\emph{Test 2.} No chain of marked squares of level larger than $n+j$ contained in the closure of
+$B\setminus D^{+1/4}$ has diameter at least $r/4$. By \cref{lem:small} the probability of failure tends to $0$ as
+$\eta\to0$, again uniformly.
+
+We first show that Test 1 gives (a). Consider the terminal $P_1$. Since points of $K_1$ approach $z$, there is a
+path in the inner graph from $P_1$ to a square meeting $H=H_D$; stop it at the first inside square. If its exterior
+part reaches an occupied square, the covering component of the occupied part joins $P_1$ through exterior squares to
+a whole side of a level-$n$ square on $\partial H$, which contains a port. A touch of $H$ from another free part at a
+corner reaches the occupied part as well. Otherwise the path reaches a side of $\partial H$ on $\partial B$ coming
+from $A$. Replace each square of side larger than $r$ on the path by the level-$n$ squares of $A$ it contains, keep
+the path inside $A$, and stop on reaching $H$. Its last portion in $A$ either starts on the outer boundary of
+$D^{+3}$, and then has diameter at least $2r$, or returns to $A$ from the free part of $B$ diagonally opposite $H$.
+In the second case the two places where it touches $\partial B$ are at distance at least $r$: the portions of
+$\partial B$ belonging to diagonally opposite free rectangles are separated by at least one side of a square. So in
+both cases the portion is a chain of diameter at least $r$ in the graph of Test~1 for the set $S$ of squares covered
+by larger marks, and Test~1 gives a port covered by a square joined to $P_1$. The same applies to $P_2$. The two
+ports are covered by squares of different inner components, so they are disjoint, and two disjoint segments on this
+grid at distance at least $\alpha r$ from the ends of sides are at distance at least $\alpha r$. If both terminals
+reached the occupied part they would be joined, which is excluded on $G_Q^c$.
+
+Next, Test 2 gives (b). After the marks in (b) are removed, the two inner components only shrink. At most one of them
+contains squares of the occupied part. Suppose that the other one still has $z$ in its closure, and choose a path from
+its terminal to a surviving square within $r/4$ of $D$. Near $z$ every square of the component is either an inside
+square of level larger than $n+j$ or belongs to the covering component of the occupied part, which is excluded. So the
+path enters $H$ for the last time from $A$ (entering from the other free part passes the occupied part), and from then
+on it uses only squares of $H$ of side smaller than $\eta r$. From the rim of $B$, at distance $r$ from $D$, until its
+first visit within distance $r/2$ of $D$ it stays at distance at least $r/2-\eta r>r/4$ from $D$. This is a chain of
+diameter at least $r/4$ in the band of Test 2, a contradiction.
+
+It remains to see that both tests succeed at half of the levels, simultaneously for all sequences. Choose $\alpha$ and
+$\eta$ so that the probability that a given $D$ fails Test 1 or Test 2 is at most $N^{-40}$. The two tests use only
+marks of squares contained in the closure of $D^{+3}\setminus D^{+1/4}$. Along a nested sequence, the squares used at
+levels differing by at least $5$ are distinct, since $3N^{-5}<1/4$. Fix a residue class modulo $5$ and consider the
+first $k$ levels of this class starting from a fixed large $n_0$. The number of nested sequences up to the last of
+these levels is at most $C N^{10k}$, and for a fixed sequence the probability that at least $k/2$ of the $k$ tests fail
+is at most $2^kN^{-20k}$. Since $\sum_k CN^{10k}2^kN^{-20k}<\infty$, by the Borel--Cantelli lemma, almost surely for
+all large $k$ every sequence has fewer than $k/2$ failures. This holds for all five classes, which gives lower density
+at least $1/2$.
+\end{proof}
+
+\section{A uniform bound on accessible squares}\label{sec:bound}
+
+Each square with access is a place where a small copy of the whole experiment can be inserted so that the two
+terminals become joined in the inner graph and stay apart in the full graph up to level $M$, an outcome of
+probability at most $\delta_M$. The insertion costs a factor that does not depend on $n$ or $M$, and only a
+bounded number of squares lead to the same outcome. This bounds $\Ee W_n$ by a constant.
+
+\begin{proposition}\label{prop:bound}
+In both cases $b=s$ and $b=0$, $\sup_n\Ee W_n<\infty$.
+\end{proposition}
+
+\phantomsection\label{def:copy}The proof inserts a copy of the whole experiment into $H_D$. We first fix the geometry. After rescaling by $r$ and
+translating, there are finitely many possible shapes of $H$ (together with whether $D$ touches the bottom) and pairs
+of ports $\sigma_1,\sigma_2$ at distance at least $\alpha r$. For each choose a square $Q'\subset H$ of level $n+d$,
+inside the interior of $H$ when $b=s$, and with its base on the bottom side when $b=0$, and let $U'$, $P_1'$, $P_2'$
+be the images of $U$, $P_1$, $P_2$ under the similarity $Q\to Q'$. In $H\setminus\operatorname{int}Q'$ choose two
+disjoint closed strips joining the outer ends of $P_1'$ and $P_2'$ to the two ports, meeting $\partial H$ only inside
+the ports and $Q'$ only in the ends of the rectangles (interchanging the two labels if needed), and let $J_i$ be the
+union of the strip and the rectangle ending at port $\sigma_i$, see \cref{fig:insert}. This is possible since $H$ is a
+disk, $H\setminus Q'$ is an annulus or (when $b=0$) a disk, and in either case one can cut along a polygonal arc from one
+end to one port and join the other end to the other port in the remaining disk. Taking the strips as unions of squares
+of a fine enough level, we get $\varepsilon>0$, a level $n+e$ and a bound $d$, all independent of $n$, such that
+$J_1$ and $J_2$ are unions of squares of level $n+e$, $\dist(J_1,J_2)>3\varepsilon r$, every point of $\partial H$
+within $\varepsilon r$ of $J_i$ lies in $\sigma_i$, and the $\varepsilon r$-neighbourhood of $U'$ in $Q$ lies in $Q'$
+and meets the strips nowhere.\phantomsection\label{def:eps}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.6]
+ \draw[very thick,gdark] (0,0) -- (2,0) -- (2,1) -- (3,1) -- (3,3) -- (0,3) -- cycle;
+ \draw[fill=glight] (0.9,1.3) rectangle (1.9,2.3);
+ \draw[fill=white] (1.15,1.55) rectangle (1.4,1.8);
+ \fill[cone!60] (0.9,1.64) rectangle (1.15,1.7);
+ \fill[ctwo!60] (1.4,1.64) rectangle (1.9,1.7);
+ \fill[cone!60] (0,1.6) rectangle (0.9,1.72);
+ \fill[ctwo!60] (1.9,1.6) -- (2.4,1.6) -- (2.4,2.45) -- (3,2.45) -- (3,2.55) -- (2.3,2.55) -- (2.3,1.72) -- (1.9,1.72) -- cycle;
+ \draw[line width=2.4pt,cone] (0,1.45) -- (0,1.85);
+ \draw[line width=2.4pt,ctwo] (3,2.3) -- (3,2.7);
+ \node at (1.4,2.12) {$Q'$};
+ \node at (1.28,1.67) {\scriptsize $U'$};
+ \node[above] at (0.45,1.72) {$J_1$};
+ \node[above] at (2.55,2.55) {$J_2$};
+ \node at (0.5,0.5) {$H$};
+ \node[left] at (0,1.65) {$\sigma_1$};
+ \node[right] at (3,2.5) {$\sigma_2$};
+\end{tikzpicture}
+\caption{A copy of the experiment inside $H$, joined to the two ports by strips.}
+\label{fig:insert}
+\end{figure}
+
+\begin{proof}[Proof of \cref{prop:bound}]
+Fix $n$ and then $M$ much larger, and let $I_D^M$ be access using exterior marks of level at most $M$. For a free $D$
+\phantomsection\label{def:ZD}let $Z_D$ be the event that (1) $P_1$ and $P_2$ are joined in the inner graph using exterior marks of level at most $M$
+and all inside marks, and (2) they are not joined in the full graph using all exterior marks and only the inside marks
+of level at most $M$. Then $Z_D\subset G_U\setminus G_{Q,M}$.
+
+\emph{Upper bound.} Suppose $Z_D$ and $Z_{D'}$ occur and the inside variables of $D$ and $D'$ are disjoint. The path
+in (1) for $D$ uses inside marks of $D$, which are exterior for $D'$, and exterior marks of $D$ of level at most $M$.
+So all its squares are admitted in (2) for $D'$, a contradiction. Hence the inside variables of any two squares counted
+overlap, which forces $H_D$ and $H_{D'}$ to share a square of level $n$, so $D$ and $D'$ are at most two steps apart in
+each coordinate. So at most $9$ events $Z_D$ occur simultaneously, and
+\begin{equation}\label{eq:upper}
+ \sum_D\Pp(Z_D)\le9\,\delta_M .
+\end{equation}
+
+\emph{Lower bound.} Condition on the exterior marks, on the event $I_D^M$, and choose a pair of ports witnessing it by a
+fixed rule. Let $h_\ast=\Pp(G_Q^c\mid\text{exterior})$.\phantomsection\label{def:hstar} We claim that for a constant $c>0$ independent
+of $n$, $M$, $D$ and the exterior, and all large $M-n$,
+\begin{equation}\label{eq:insert}
+ \Pp(Z_D\mid\text{exterior})\ge c\,\delta_M h_\ast .
+\end{equation}
+\phantomsection\label{def:background}Start from the product law of the inside marks. Among them, require to be unmarked those with area on both sides of
+$\partial U'$, and those outside $U'$ of side at least $\lambda r$, where $\lambda=N^{-d'}$ with $d'>d$ is small and
+fixed.\phantomsection\label{def:lam} These are boundedly many. The marks inside $U'$ keep their law. Call the remaining inside marks
+outside $U'$ the \emph{background} $\beta$, and let $\omega$ be the marks inside $U'$. Put $m'=M-n-d$. Consider
+\begin{itemize}
+\item[$E$:] in the copy, $P_1'$ and $P_2'$ are joined inside $U'$ using $\omega$, but not joined in $Q'$ using $\omega$
+and $\beta$ up to relative level $m'$;
+\item[$A$:] every component of $\beta$ has diameter less than $\varepsilon r$, and $P_1$, $P_2$ are not joined in the
+full graph using the exterior marks and $\beta$.
+\end{itemize}
+Since the copy of the experiment in $Q'$ has the law of the experiment itself, apart from extra marks removed outside
+$U'$, which only help the disconnection, $\Pp(E)\ge\delta_{m'}\ge\delta_M$. The first part of $A$ has probability at
+least $1/2$ when $\lambda$ is small, by \cref{lem:small} applied after rescaling, uniformly over the finitely many
+shapes; the second part has probability at least $h_\ast$, since it only uses fewer marks than the full graph. Both
+parts are decreasing in $\beta$, and for fixed $\omega$ so is $E$. By Harris's inequality \cite{Harris},
+$\Pp(A)\ge h_\ast/2$, and then
+\[
+ \Pp(E\cap A)=\Ee\bigl[\Pp_\beta(E\cap A)\bigr]\ge\Ee\bigl[\Pp_\beta(E)\bigr]\Pp(A)\ge\tfrac12\,\delta_M h_\ast,
+\]
+where $\Ee$ integrates over $\omega$ and $\Pp_\beta$ is the law of $\beta$.
+
+Now mark all squares of level $n+e$ making up $J_1$ and $J_2$. They lie outside $U'$. Call the resulting inside
+configuration the output. We check that the output satisfies $Z_D$. For (1): $P_1$ is joined to $\sigma_1$ by exterior
+squares of level at most $M$, then $J_1$ leads to $P_1'$, the connection of $E$ inside $U'$ leads to $P_2'$, and $J_2$
+leads to $\sigma_2$ and on to $P_2$. All these squares lie in $U$.
+
+For (2), work with all exterior marks and with $\beta$ and $\omega$ up to level $M$, and treat $J_1$ and $J_2$ as two
+extra vertices $j_1$, $j_2$; this gives the same connectivity as their squares. Before adding $j_1$ and $j_2$, look at
+the components. A component containing a square of $\omega$ stays inside $Q'$: a square of $\beta$ touching $U'$ lies
+within $\varepsilon r$ of it, so neither an exterior square nor a chain of $\beta$ leaves $Q'$ from there, and also not
+through the bottom side since there are no squares below it. Such a component meets the added sets only in $P_1'$ and
+$P_2'$, and it cannot meet both, since that would join them in $Q'$ up to relative level $m'$. A component made only of
+squares of $\beta$ has diameter below $\varepsilon r$ and cannot touch both $J_1$ and $J_2$. A component containing
+exterior squares meets $J_i$ either directly or through squares of $\beta$; the exterior squares have interiors outside
+$H$, so the contact happens within $\varepsilon r$ of $J_i$ on $\partial H$, hence in $\sigma_i$, whose covering square
+is already joined to $P_i$. So if it met both $J_1$ and $J_2$ it would join $P_1$ and $P_2$ using exterior marks and
+$\beta$, contradicting $A$. The same argument applies to any path, however often it enters and leaves $J_1$ and $J_2$.
+Hence $P_1$ and $P_2$ are not joined, which is (2).
+
+It remains to count the cost. The squares making up $J_1$ and $J_2$ may belong to the background. For fixed
+$\omega$ the events $E$ and $A$ are decreasing in $\beta$, so by Harris's inequality the probability of $E\cap A$
+together with the event that these squares are unmarked is at least $\Pp(E\cap A)$ times $p$ to the number of these
+squares. Changing their marks from unmarked to marked multiplies the probability by $q/p$ for each square. Taking the
+forced unmarked squares into account, the probability of $Z_D$ under the product law is therefore at least
+$\min(p,q)^L\,\Pp(E\cap A)$, where $L$ bounds the total number of forced squares and squares of $J_1$ and $J_2$.
+This gives \eqref{eq:insert} with $c=\min(p,q)^L/2$.\phantomsection\label{def:L}
+
+\emph{Conclusion.} By \eqref{eq:upper} and \eqref{eq:insert}, since $I_D^M$ depends only on the exterior,
+\[
+ c\,\delta_M\sum_D\Pp(I_D^M\cap G_Q^c)\le\sum_D\Pp(Z_D)\le9\,\delta_M .
+\]
+Divide by $\delta_M>0$ and let $M\to\infty$. Each access event has a finite witness, so $\Ee W_n\le9/c$.
+\end{proof}
+
+\section{Removing a contact}\label{sec:erase}
+
+\begin{proof}[Proof of \eqref{eq:target}]
+Suppose $G_Q^c$ holds. For any $k$ distinct contacts their squares $D_n$ from \cref{lem:scales} are distinct for large
+$n$, so $\liminf_{J\to\infty}J^{-1}\sum_{n\le J}W_n\ge k/2$. By Fatou's lemma and \cref{prop:bound}, the number
+$\mathcal N$ of contacts on $G_Q^c$ has $\Ee\,\mathcal N\le 18/c$.\phantomsection\label{def:Ncal} In particular it is finite.
+
+Suppose that \eqref{eq:target} fails. Then there is a compact square $R\subset V$ (an interval when $b=0$) with rational
+corners such that with probability $u>0$ we have $G_Q^c$ and exactly one contact in $R$, lying in its relative
+interior.\phantomsection\label{def:R} On this event, at a set of levels of lower density at least $1/2$ the square $D_n$ of that
+contact meets $R$, has access, and removing the marks in (b) removes the contact. By Markov's inequality choose $K$ so
+large that $\sup_n\Pp(W_n>K)<u/4$.\phantomsection\label{def:K} Let $E_{n,D}$ be the event that $G_Q^c$ holds, there is exactly one
+contact in $R$, $W_n\le K$, and $D$ is such a square. By Fatou's lemma,
+\[
+ \liminf_{J\to\infty}\frac1J\sum_{n\le J}\Pp\Bigl(\bigcup_DE_{n,D}\Bigr)\ge\frac u2-\frac u4>0 .
+\]
+Removing the marks in (b) for a fixed $D$ changes a fixed list of at most $L_0=9\sum_{i=0}^{j}N^{2i}$ marks, so it
+multiplies probabilities by at least $p^{L_0}$. The resulting configuration is still in $G_Q^c$, has no contact in
+$R$ (removing marks creates none), still satisfies $I_D$, and still has $W_n\le K$, since occupation is unchanged and
+exterior connections can only be lost. Let $Y_n$ be the event that $G_Q^c$ holds, there is no contact in $R$, and some
+$D$ meeting $R$ has access. Then
+\[
+ \Pp\Bigl(\bigcup_DE_{n,D}\Bigr)\le p^{-L_0}\,\Ee\Bigl[\one_{Y_n\cap\{W_n\le K\}}\sum_{D\cap R\ne\varnothing}\one_{I_D}\Bigr]
+ \le p^{-L_0}K\,\Pp(Y_n).
+\]
+But each configuration belongs to only finitely many $Y_n$: otherwise the squares $D$ would accumulate, along a
+subsequence, at a point of $R$, and the ports of $P_1$ and of $P_2$, within distance $3N^{-n}$ of $D$, would give a
+contact in $R$. So $\Pp(Y_n)\to0$, a contradiction.
+\end{proof}
+
+\section{Proof of \cref{thm:sep}}\label{sec:proofsep}
+
+In case (C) there is only one cluster (\cref{prop:one}), so assume case (I). By \cref{lem:corner} it suffices to show
+that two different components of marked squares in $Q$ cannot have a common point in the closures of their unions,
+and such a point is not $N$-adic. Suppose this happens with positive probability. By the symmetries of $Q$ we may
+assume that the common point $z$ lies in the interior of $Q$, or on the open bottom side.
+
+Choose a level $k$ so large that the following holds with positive probability. The two components each contain
+a square of side larger than $8N^{-k}$. Put $t=N^{-k}$ and $i=\lfloor z/t\rfloor$, coordinatewise, and let
+$S=[i_1-1,i_1+3]\times[i_2-1,i_2+3]$ times $t$; in the bottom case let $S=[i_1-1,i_1+3]\times[0,4]$ times $t$.
+The square $S$ lies in $Q$ together with its frame, the squares of level $k$ in $Q$ outside $S$ that touch $S$.\phantomsection\label{def:S} The point $z$ is in the middle half of
+$S$ (of its base in the bottom case), and there are countably many choices of $k$ and $S$, so we may fix them.
+
+Replace every marked square of side larger than $t$ by its squares of level $k$, marked. This does not change the
+components' unions. The law of the marks of level at least $k$ so obtained is absolutely continuous with respect to
+the product law, since only the finitely many squares of level $k$ near $S$ are affected and finer marks are
+independent. Restrict to the squares in $S$. Both components reach outside $S$, so for points of each approaching $z$
+we take the part of a chain after its last entry into $S$. These parts have diameter bounded below, so by
+\cref{lem:small} they belong to finitely many components of the restricted graph. Hence two different restricted
+components have $z$ in their closures, and each of them has a square meeting a side of $S$ shared with the frame.
+A square in $S$ that meets a side of $S$ has a side segment on it. So we can choose two disjoint closed $N$-adic
+segments inside the sides of $S$, away from the corners, each covered by a marked square of one of the two
+components. Because the two components are different in $Q$, the two chosen squares are not joined by marked
+squares of $S$ and its frame. There are countably many choices, so we may fix the two segments; with positive
+probability, for the product law, there are two components in $S$ with a common closure point in the middle half of
+$S$, each containing a marked square covering the given segment, which are not joined through $S$ and its frame.
+
+\phantomsection\label{def:scaled}Now scale $S$ with its frame by a power of $N$ and translate it, along the grid, into $U$ so that the middle half of
+$S$ (or of its base, on the bottom side) lies in the interior of $V$ (or in $V$ on the bottom), and let $t'$ be the
+mesh after scaling. Join the two terminals of $U$ to the two segments by disjoint strips in $U\setminus S$
+(interchanging labels if needed), as in the construction of $J_1$ and $J_2$, and let $J_i$ now denote the union of
+the $i$th strip and terminal. Pick $\xi>0$ with $\xi<t'/3$ so small that $J_1$ and $J_2$ are more than $\xi$ apart
+and every point of a side of $S$ within $\xi$ of $J_i$ lies in the $i$th segment, see \cref{fig:local2}. Cover
+$J_1\cup J_2$ by the squares of a fine mesh, and impose the following in $Q$.
+\begin{itemize}
+\item[(a)] The marked squares inside $S$ of side at most $t'$ have two components as found above, and no larger
+square inside $S$ is marked.
+\item[(b)] No square outside $S$, meaning one not contained in $S$, of side larger than a small cutoff is marked, and
+no square of the fine mesh is marked.
+\item[(c)] Every component made only of marked squares outside $S$ has diameter less than $\xi$.
+\item[(d)] The two chosen squares are not joined by marked squares of $S$ and its frame.
+\end{itemize}
+This has positive probability. Indeed, (a) together with (d) has positive probability by the choice of $S$, and given
+the marks in $S$ the conditions (b), (c) and (d) are decreasing in the other marks. The probability of (c) is at
+least $1/2$ for a small cutoff by \cref{lem:small}, so Harris's inequality applies. Now mark the squares of the fine
+mesh, which changes finitely many marks.
+
+In the new configuration $P_1$ and $P_2$ have inner components reaching the common point in $V$. They are not joined
+in the full graph. Otherwise take a chain from $J_1$ to $J_2$ whose intermediate squares are not squares of the fine
+mesh. It contains squares inside $S$, because a chain of marked squares outside $S$ has diameter less than $\xi$. Each
+of its maximal runs of squares outside $S$ meets $S$, has diameter less than $\xi<t'/3$, and therefore stays in the
+frame. At the end next to $J_i$ the chain passes from $S$ to $J_i$, directly or through one such run. In both cases one
+of its squares outside the fine mesh contains a point of a side of $S$ within $\xi$ of $J_i$. That point lies in the
+$i$th segment, so the square is linked to the $i$th chosen square. So
+the two chosen squares are joined by marked squares of $S$ and its frame, contradicting (d). Hence the event in
+\eqref{eq:target} has positive probability, a contradiction. This proves that the closures are disjoint.
+
+The last statement follows because the outer boundary of $C$, which is the boundary of the unbounded component of
+$\RR^2\setminus C$, lies in $\cl C$: a disc that misses $C$ and meets that component lies in it. \qed
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.95]
+ \draw[gdark] (-1.5,-1) rectangle (6.5,5);
+ \node[below left] at (6.5,5) {$U$};
+ \draw[dashed,fill=glight] (1,0.5) rectangle (4,3.5);
+ \draw[fill=white,thick] (1.5,1) rectangle (3.5,3);
+ \node at (2.5,2.55) {$S$};
+ \node at (2.5,0.72) {frame};
+ \draw[cone,thick] (1.5,1.55) .. controls (2.0,1.6) and (2.2,2.0) .. (2.45,2.0);
+ \draw[ctwo,thick] (3.5,2.4) .. controls (3.0,2.3) and (2.8,2.0) .. (2.55,2.0);
+ \fill (2.5,2.0) circle (1.3pt) node[below] {$z$};
+ \fill[cone!60] (-1.5,1.45) rectangle (1.5,1.65);
+ \fill[ctwo!60] (3.5,2.3) rectangle (6.5,2.5);
+ \node[above] at (-0.3,1.65) {strip from $P_1$};
+ \node[above] at (5.2,2.5) {strip from $P_2$};
+\end{tikzpicture}
+\caption{The last step of the proof of \cref{thm:sep}: a contact found anywhere is carried into the target of the
+experiment.}
+\label{fig:local2}
+\end{figure}
+
+\section{The carpet}\label{sec:carpet}
+
+\begin{proof}[Proof of \cref{thm:carpet}]
+For $p=1$ there is nothing to prove, so let $p_c\le p<1$. By \cref{rem:phase} we are in case (I).
+
+Consider the construction in the square $[0,N^2]^2$, with the unit squares as its level two, and let $Q_1=[1,2]^2$.
+A sample of this set-up is shown in \cref{fig:fill}. It has positive probability that the level-one squares containing $Q_1$ and its eight neighbouring unit squares are
+kept, that $Q_1$ is kept and that its eight neighbours are removed; call this event $A$. On $A$, inside $Q_1$ we see
+an independent copy of the construction. The eight neighbours are adjacent to one another, so they belong to one
+cluster $C_\ast$, which contains every removed square of the copy touching $\partial Q_1$, and $\cl{C_\ast}\supset
+\partial Q_1$.\phantomsection\label{def:Cstar} By \cref{thm:sep} applied in $[0,N^2]^2$, on $A$ almost surely the closures of all
+clusters are disjoint.
+
+\phantomsection\label{def:Qzero}We need a point of the interior of $Q_1$ outside $\cl{C_\ast}$. Let $Q_0\subset Q_1$ be a square of side $2/N$
+made of four squares of the first level of the copy, which we require to be kept, and rescale the experiment of (I)
+to $Q_0$, with $J$ the image of $J_m$. With positive probability no chain of marked squares in $Q_0$ joins $J$ to
+$\partial Q_0$, independently of $A$. Then no square of $C_\ast$ meets $J$, since a chain of removed squares from the
+eight neighbours to such a square would cross $Q_0$ through squares of level at least two. So, with positive
+probability, the interior of $J$ misses $\cl{C_\ast}$, and the set $\Omega=\operatorname{int}Q_1\setminus\cl{C_\ast}$ is
+not empty.
+
+Let $O$ be a component of $\Omega$.\phantomsection\label{def:O} View it in the sphere $\Sq=\RR^2\cup\{\infty\}$. The set
+$M=\cl{C_\ast}\cup(\Sq\setminus\operatorname{int}Q_1)$ is compact and connected, so $O$, a component of its complement,
+is simply connected and $\Sq\setminus O$ is a continuum which does not separate $\Sq$. Every other cluster $C$ of the
+copy is disjoint from $\cl{C_\ast}$ and from $\partial Q_1$, so $\cl C$ either lies in $O$ or misses $O$. For
+$\cl C\subset O$ let $\Fill(C)$ be the union of $\cl C$ and the components of $\Sq\setminus\cl C$ other than the one
+containing $\Sq\setminus O$.\phantomsection\label{def:Fill} Then $\Fill(C)\subset O$ is a continuum which does not separate $\Sq$.
+Two such closures are disjoint, so two sets $\Fill(C)$, $\Fill(C')$ are either disjoint or nested. In case (I) only
+finitely many clusters have diameter above a given number (\cref{lem:small}), so each $\Fill(C)$ lies in a maximal one,
+the maximal ones are pairwise disjoint, and their diameters tend to $0$. Let $\mathcal F_1,\mathcal F_2,\dots$ be the
+maximal ones.
+
+\phantomsection\label{def:Sigma}The decomposition of $\Sq$ into the sets $\Sq\setminus O$, $\mathcal F_1,\mathcal F_2,\dots$ and single points is
+upper semicontinuous, since the sets other than points are disjoint and all but finitely many are small. None of its
+elements separates the sphere. By Moore's theorem \cite{Moore} (see also \cite{Daverman}) the quotient space is again
+a sphere $\Sigma$, see \cref{fig:moore}. Let $\pi:\Sq\to\Sigma$ be the quotient map and let $Z$ be the set of the countably many points
+$\pi(\Sq\setminus O)$, $\pi(\mathcal F_1)$, $\pi(\mathcal F_2),\dots$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.8]
+ \draw[thick] (0,0) rectangle (5,5);
+ \node[above] at (2.5,5) {$O$};
+ \foreach \x/\y/\a/\b in {1.1/1.2/0.55/0.4, 3.6/1.5/0.7/0.6, 1.7/3.6/0.8/0.55, 3.8/3.9/0.45/0.4, 2.5/2.4/0.3/0.25}
+   {\filldraw[fill=glight] (\x,\y) ellipse ({\a} and {\b});}
+ \draw[-{Stealth[length=3mm]},thick] (5.6,2.5)--(7.2,2.5) node[midway,above] {$\pi$};
+ \draw[thick] (10,2.5) circle (2.5);
+ \foreach \x/\y in {9.0/1.4, 11.2/1.6, 9.4/3.7, 11.3/3.8, 10.1/2.4} {\fill (\x,\y) circle (2pt);}
+ \draw[cone] (8.2,2.0) rectangle (8.9,2.7) (9.9,0.7) rectangle (10.6,1.4) (10.9,2.4) rectangle (11.6,3.1);
+ \node[above] at (10,5) {$\Sq$};
+\end{tikzpicture}
+\caption{The proof of \cref{thm:carpet}. Each filled cluster in $O$, shaded on the left, is collapsed to a point.
+The quotient is a sphere, in which a carpet, indicated by some of its holes, avoids the countably many image points.}
+\label{fig:moore}
+\end{figure}
+
+Removing $\pi(\Sq\setminus O)$ leaves a plane. Let $\mathsf C$ be a standard carpet in this plane.\phantomsection\label{def:carpet}
+For each $z\in Z$ the set of translations $v$ with $z\in\mathsf C+v$ is $z-\mathsf C$, which is closed with empty
+interior. By Baire's theorem there is a small $v$ with $(\mathsf C+v)\cap Z=\varnothing$. Then $\pi$ is injective on
+$\pi^{-1}(\mathsf C+v)$, which is compact, so $X=\pi^{-1}(\mathsf C+v)$ is homeomorphic to $\mathsf C$: it is a
+topological Sierpi\'nski carpet. It lies in $O$ and misses every $\mathcal F_i$.
+
+Finally $X\subset F$, where now $F$ is the limit set of the copy in $Q_1$. A removed square of the copy meeting $O$
+belongs to a cluster other than $C_\ast$, so it lies in $\cl C\subset O$ for that cluster and hence in some
+$\mathcal F_i$. So a point $x\in X$ lies in no removed square. Then at every level some square containing $x$ is kept,
+and by K\H onig's lemma $x\in F$. This shows that the copy contains a carpet with positive probability, which has the
+same law as $F$.
+
+For the almost sure statement, let $\theta=\Pp(F\text{ contains a carpet})>0$ and let $Z_n$ be the number of kept
+squares of level $n$.\phantomsection\label{def:theta} Given these squares, the limit sets inside them are independent copies of $F$
+rescaled, so $\Pp(\text{no carpet}\mid F_n)\le(1-\theta)^{Z_n}$. On $\{F\ne\varnothing\}$ we have $Z_n\to\infty$
+almost surely, since $(Z_n)$ is a Galton--Watson process with mean $pN^2>1$. So the probability that $F\ne\varnothing$
+contains no carpet is $0$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.6\textwidth]{figs/fillings.png}
+\caption{A sample with $N=3$, $p=0.86$, six levels, inside a removed frame. The dark set is the cluster of the frame. The
+filled clusters inside it, shaded, are the sets collapsed to points in the proof of \cref{thm:carpet}.}
+\label{fig:fill}
+\end{figure}
+
+\section{A numerical illustration}\label{sec:num}
+
+\phantomsection\label{def:num}By \cref{thm:sep} and \cref{lem:small}, the smallest distance between two distinct clusters of diameter at least a fixed
+$\delta>0$ is almost surely positive. \Cref{fig:gaps} shows its distribution in finite samples. We build the
+construction to a fixed level $m$, join the squares removed up to that level when they share a side or a corner
+(by \cref{lem:corner} two removed squares meeting at a corner almost surely belong to one cluster), take those clusters whose diameter in the
+$\ell^\infty$ norm is at least $1/8$, and record the smallest $\ell^\infty$ distance between two of them. The curves
+give the fraction of samples in which this distance is at most $N^{-n}$, for $n<m$. Clusters that are distinct at
+level $m$ may be joined by smaller squares later, so the computations illustrate the statement and do not test it, and
+no rate is claimed. For the largest value of $p$ in each panel the fraction falls to about $0.1$ over the range shown.
+For the smaller values it hardly falls, so at these depths the computations do not show that the smallest distance is
+positive there. For $N=2$ and $p=0.86$ about two thirds of the samples have fewer than two clusters of this diameter,
+which is why that curve lies lower.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figs/gaps.pdf}
+\caption{Fraction of samples in which two distinct clusters of $\ell^\infty$ diameter at least $1/8$, built from the
+squares removed up to level $m$, are at $\ell^\infty$ distance at most $N^{-n}$. Left: $N=3$, $m=7$. Right: $N=2$,
+$m=11$. Each point uses $1000$ samples, and the bars are two standard errors.}
+\label{fig:gaps}
+\end{figure}
+
+\section{Open problems}\label{sec:open}
+
+\textbf{A rate for near contacts.} Fix $\delta>0$. By \cref{thm:sep} and \cref{lem:small}, the probability that two
+distinct clusters of diameter at least $\delta$ come within distance $\varepsilon$ of each other tends to $0$ with
+$\varepsilon$. Is it at most $C\varepsilon^{\theta}$ for some $\theta>0$? \Cref{prop:bound} bounds an expectation
+uniformly in the scale, and \cref{sec:erase} then excludes contacts by changing boundedly many squares and letting the
+level tend to infinity, an argument by contradiction that gives no rate.
+
+\textbf{Higher dimensions.} In $[0,1]^d$ with $d\ge3$, call two removed cubes adjacent if their boundaries share a
+set of positive $(d-1)$-dimensional area. Are the closures of distinct clusters almost surely disjoint for every $p$?
+The first test of \cref{sec:scales} uses the shape of squares in the plane, and we do not know how to set up the
+corresponding test for cubes.
+
+\textbf{The geometry of one cluster.} What is the Hausdorff dimension of the outer boundary of a cluster at
+$p=p_c$, and is it larger than $1$? Both experiments of \cref{sec:exp} ask whether two sets are joined, and neither sees the shape of the
+boundary of a single cluster.
+
+\textbf{Models without a grid.} Remove discs or squares given by a Poisson process with a scale invariant intensity,
+as in the models of \cite{BromanCamia}. Are the closures of distinct clusters of removed sets almost surely disjoint
+at every intensity? Our proof inserts exact rescaled copies of an experiment into squares of the grid and uses that
+two $N$-adic squares are either nested or have disjoint interiors.
+
+\textbf{Bubbles of SLE curves.} Liu and Zhuang ask whether the closures of distinct bubbles of $\mathrm{SLE}_\kappa$
+are pairwise disjoint for $\kappa$ close to $8$ \cite[Problem 8.6]{LZ}. Our argument rests on the independence of the
+configuration in disjoint squares, and we do not know a substitute for it there.
+
+\section*{Code and data availability}
+The code that draws the samples and produces \cref{fig:gaps}, together with its output, is in the repository of this
+paper, \url{https://github.com/yspennstate/fractal-percolation-separation}. The research methodology is documented
+at \url{https://github.com/yspennstate/math-brain-public}, and the Math Brain research atlas is at
+\url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+This paper is part of a research project in which many AI agents, Claude (Anthropic) and OpenAI Codex, are connected
+to \href{https://github.com/yspennstate/math-brain-public}{Math Brain}~\cite{MathBrain,MathBrainPaper} and work inside
+the \href{https://github.com/yspennstate/brain-framework-public}{Brain Framework}~\cite{BrainFramework}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the
+Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus
+Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI}
+This paper is part of a broader research project on AI systems proving mathematical results. AI agents in an earlier
+run of this project produced the argument for the separation theorem when $N=2$. A separate OpenAI Codex agent, given
+only the text and the statement to be checked, audited the argument and supplied, for $N=2$, a direct argument that
+avoids the results on the phases of the model. The problems answered here are due to Liu and Zhuang
+\cite{LZ}, and the model and the description of its phases to Mandelbrot \cite{Mandelbrot} and to Chayes, Chayes and
+Durrett \cite{CCD}. Claude Sonnet 5.6 (Anthropic) checked the argument, adopted that direct argument and adapted it
+to every $N$ (\cref{sec:two}), extended the rest of the proof to every $N$, proved \cref{thm:carpet}, and wrote the text, figures and code. No proof assistant was used. The programs behind the figures are in the public repository named above. The author directed
+the work. The author takes full responsibility for the content of the paper.
+
+\begin{thebibliography}{99}
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework},
+  2026,
+  \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{BromanCamia} E.~I.~Broman and F.~Camia, Universal behavior of connectivity properties in fractal percolation
+  models, \emph{Electron. J. Probab.} \textbf{15} (2010), 1394--1414.
+  \doi{10.1214/EJP.v15-805}.
+\bibitem{CCD} J.~T.~Chayes, L.~Chayes and R.~Durrett, Connectivity properties of Mandelbrot's percolation process,
+  \emph{Probab. Theory Related Fields} \textbf{77} (1988), 307--324.
+  \doi{10.1007/BF00319291}.
+\bibitem{Daverman} R.~J.~Daverman, \emph{Decompositions of manifolds}, Academic Press, 1986.
+\bibitem{DekkingMeester} F.~M.~Dekking and R.~W.~J.~Meester, On the structure of Mandelbrot's percolation process and
+  other random Cantor sets, \emph{J. Stat. Phys.} \textbf{58} (1990), 1109--1126.
+  \doi{10.1007/BF01026566}.
+\bibitem{Don} H.~Don, New methods to bound the critical probability in fractal percolation, \emph{Random Structures
+  Algorithms} \textbf{47} (2015), 710--730.
+  \doi{10.1002/rsa.20566}.
+\bibitem{FalconerGrimmett} K.~J. Falconer and G.~R. Grimmett, On the geometry of random Cantor sets and fractal
+  percolation, \emph{J. Theoret. Probab.} \textbf{5} (1992), 465--485; correction \textbf{7} (1994), 209--210.
+  \doi{10.1007/BF01060430}.
+\bibitem{Harris} T.~E.~Harris, A lower bound for the critical probability in a certain percolation process,
+  \emph{Proc. Cambridge Philos. Soc.} \textbf{56} (1960), 13--20.
+  \doi{10.1017/S0305004100034241}.
+\bibitem{LZ} H.~Liu and Z.~Zhuang, Schramm--Loewner evolution contains a topological Sierpi\'nski carpet when $\kappa$
+  is close to 8, \emph{Proc. Lond. Math. Soc.} \textbf{133} (2026), \doi{10.1112/plms.70183}; arXiv:2506.09609v2, to
+  which the problem and statement numbers refer.
+\bibitem{Mandelbrot} B.~B.~Mandelbrot, \emph{The fractal geometry of nature}, W.~H.~Freeman, 1982.
+\bibitem{MathBrain} Y.~Shmalo, \emph{Math Brain}, 2026,
+  \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: a shared, auditable memory for AI mathematics},
+  \doi{10.5281/zenodo.24156239},
+  code at \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}.
+\bibitem{Meester} R.~W.~J. Meester, Connectivity in fractal percolation, \emph{J. Theoret. Probab.} \textbf{5}
+  (1992), 775--789.
+  \doi{10.1007/BF01058729}.
+\bibitem{Moore} R.~L.~Moore, Concerning upper semi-continuous collections of continua, \emph{Trans. Amer. Math. Soc.}
+  \textbf{27} (1925), 416--428.
+  \doi{10.1090/S0002-9947-1925-1501320-8}.
+\bibitem{SheffieldWerner} S.~Sheffield and W.~Werner, Conformal loop ensembles: the Markovian characterization and the
+  loop-soup construction, \emph{Ann. of Math.} \textbf{176} (2012), 1827--1917.
+  \doi{10.4007/annals.2012.176.3.8}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+\addcontentsline{toc}{section}{Table of notation}
+{\small\raggedright
+\renewcommand{\arraystretch}{1.2}\pdflinkmargin=0pt
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}@{}}
+\toprule Symbol & Meaning & Section & Introduced\\ \midrule
+\endfirsthead
+\toprule Symbol & Meaning & Section & Introduced\\ \midrule
+\endhead
+\bottomrule
+\endfoot
+$N$, $p$, $q$ & subdivision number, probability of keeping a square, and $q=1-p$ & \mbox{\cref{sec:intro}} & \mbox{\hyperref[def:model]{p.~\pageref*{def:model}}}, opening\\
+$Q$ & the unit square $[0,1]^2$ & \mbox{\cref{sec:intro}} & \mbox{\hyperref[def:model]{p.~\pageref*{def:model}}}, opening\\
+level $n$, $N$-adic square & closed square of side $N^{-n}$ with corners in $N^{-n}\ZZ^2$ & \mbox{\cref{sec:intro}} & \mbox{\hyperref[def:model]{p.~\pageref*{def:model}}}, opening\\
+$F_n$, $F$ & union of the kept squares of level $n$; the limit set & \mbox{\cref{sec:intro}} & \mbox{\hyperref[def:F]{p.~\pageref*{def:F}}}, definition\\
+removed square & a square not kept, all of whose ancestors are kept & \mbox{\cref{sec:intro}} & \mbox{\hyperref[def:removed]{p.~\pageref*{def:removed}}}, definition\\
+adjacent, cluster $C$, outer boundary & sharing a boundary segment; union of an adjacency class of removed squares; boundary of the complement of the unbounded component of $\RR^2\setminus C$ & \mbox{\cref{sec:intro}} & \mbox{\hyperref[def:cluster]{p.~\pageref*{def:cluster}}}, definition\\
+$p_c$ & the critical value of the model & \mbox{\cref{sec:intro}} & \mbox{\hyperref[def:pc]{p.~\pageref*{def:pc}}}, Chayes, Chayes, Durrett\\
+topological Sierpi\'nski carpet & a set homeomorphic to the standard carpet & \mbox{\cref{sec:intro}} & \mbox{\hyperref[def:topcarpet]{p.~\pageref*{def:topcarpet}}}, definition\\
+mark, marked square & independent label of probability $q$ on every $N$-adic square of positive level & \mbox{\cref{sec:marks}} & \mbox{\hyperref[def:mark]{p.~\pageref*{def:mark}}}, coupling\\
+linked, chain, component & intersecting marked squares; a sequence of consecutively linked ones; a maximal joined set & \mbox{\cref{sec:marks}} & \mbox{\hyperref[def:chain]{p.~\pageref*{def:chain}}}, definition\\
+$\Qs$, $J_m$, $T_m$ & the square $[-1,1]^2$; the square $[-N^{-m},N^{-m}]^2$; the event that a chain in $\Qs$ joins $J_m$ to $\partial\Qs$ & \mbox{\cref{sec:two}} & \mbox{\hyperref[def:Jm]{p.~\pageref*{def:Jm}}}, definition\\
+case (I), case (C) & some $T_m$ has probability less than $1$; every $T_m$ has probability $1$ & \mbox{\cref{sec:two}} & \mbox{\hyperref[def:caseI]{p.~\pageref*{def:caseI}}}, dichotomy\\
+$a$, $R$, $a+R\Qs$ & an $N$-adic point, a scale $N^{-k}$, and the rescaled square & \mbox{\cref{sec:two}} & \mbox{\hyperref[def:aR]{p.~\pageref*{def:aR}}}, scaling remark\\
+$T_{m,K}$, $B_h$, $h$ & $T_m$ with squares of level at least $K$; chains of arbitrarily high level reach the half-side $h$ of $\Qs$ & \mbox{\cref{sec:two}} & \mbox{\hyperref[def:aR]{p.~\pageref*{def:aR}}}, one-cluster proof\\
+$M$, $M'$, $b$, $h_b$ & two marked squares of $Q$, a point inside $M'$, and its distance to $\partial Q$ & \mbox{\cref{sec:two}} & \mbox{\hyperref[def:steer]{p.~\pageref*{def:steer}}}, steering step\\
+$d$, $s$ (in \cref{prop:one}) & $\|a-b\|_\infty$ and the second coordinate difference of $a$ and $b$ & \mbox{\cref{sec:two}} & \mbox{\hyperref[def:steer]{p.~\pageref*{def:steer}}}, steering step\\
+$\lambda_N$ & the factor $\sqrt{1-1/(4N)}$ by which one step approaches $b$ & \mbox{\cref{sec:two}} & \mbox{\hyperref[def:lambdaN]{p.~\pageref*{def:lambdaN}}}, steering step\\
+$k_0$, $s$, $m_0$, $w$, $b$ & levels and lengths fixing the experiment; $b=s$ inside $Q$ and $b=0$ on the bottom side & \mbox{\cref{sec:exp}} & \mbox{\hyperref[def:s]{p.~\pageref*{def:s}}}, the squares\\
+$U$, $P_1$, $P_2$, $T$, $t_0$ & the square of the experiment, the two terminals, and their common height interval & \mbox{\cref{sec:exp}} & \mbox{\hyperref[def:s]{p.~\pageref*{def:s}}}, the squares\\
+$V$ & the target of the experiment & \mbox{\cref{sec:exp}} & \mbox{\hyperref[def:V]{p.~\pageref*{def:V}}}, definition\\
+full graph, inner graph & terminals with the marked squares of $Q$, respectively of $U$ & \mbox{\cref{sec:exp}} & \mbox{\hyperref[def:graphs]{p.~\pageref*{def:graphs}}}, definition\\
+$G_U$, $G_Q$, $G_{Q,M}$ & the terminals are joined in the inner graph, in the full graph, and in the full graph up to level $M$ & \mbox{\cref{sec:exp}} & \mbox{\hyperref[def:graphs]{p.~\pageref*{def:graphs}}}, definition\\
+$K_1$, $K_2$ & unions of the inner components of $P_1$ and $P_2$ & \mbox{\cref{sec:exp}} & \mbox{\hyperref[def:Ki]{p.~\pageref*{def:Ki}}}, definition\\
+$\delta_M$ & the probability $\Pp(G_U\setminus G_{Q,M})$ & \mbox{\cref{sec:exp}} & \mbox{\hyperref[def:delta]{p.~\pageref*{def:delta}}}, definition\\
+contact & a point of $\cl{K_1}\cap\cl{K_2}\cap V$ & \mbox{\cref{sec:exp}} & \mbox{\hyperref[def:contact]{p.~\pageref*{def:contact}}}, definition\\
+$n$, $r$, $D$, $D^{+u}$, $\dist$, $\dist_\infty$ & a level, the side $N^{-n}$, a square of level $n$ meeting $V$, and its neighbourhood of width $ur$; distance, and distance in the maximum norm & \mbox{\cref{sec:exp}} & \mbox{\hyperref[def:r]{p.~\pageref*{def:r}}}, neighbourhood\\
+$B$ & the neighbourhood $D^{+1}$ & \mbox{\cref{sec:exp}} & \mbox{\hyperref[def:B]{p.~\pageref*{def:B}}}, neighbourhood\\
+occupied, free & contained, or not, in a marked square of level below $n$ & \mbox{\cref{sec:exp}} & \mbox{\hyperref[def:occupied]{p.~\pageref*{def:occupied}}}, definition\\
+$H=H_D$ & the free part of $B$ containing $D$ & \mbox{\cref{sec:exp}} & \mbox{\hyperref[def:H]{p.~\pageref*{def:H}}}, definition\\
+inside and exterior marks & marks of level at least $n$ in $H$; all other marks & \mbox{\cref{sec:exp}} & \mbox{\hyperref[def:inside]{p.~\pageref*{def:inside}}}, definition\\
+$\alpha=N^{-l}$, port, $\sigma_1$, $\sigma_2$ & the port length factor; a segment of $\partial H$ covered by an exterior square & \mbox{\cref{sec:exp}} & \mbox{\hyperref[def:port]{p.~\pageref*{def:port}}}, definition\\
+$I_D$, access & both terminals reach ports of $H_D$ through exterior squares & \mbox{\cref{sec:exp}} & \mbox{\hyperref[def:access]{p.~\pageref*{def:access}}}, definition\\
+$W_n$ & the number of squares of level $n$ with access, on $G_Q^c$ & \mbox{\cref{sec:exp}} & \mbox{\hyperref[def:access]{p.~\pageref*{def:access}}}, \eqref{eq:Wn}\\
+$D_n$, $z$ & nested squares of level $n$ around a contact $z$ & \mbox{\cref{sec:scales}} & \mbox{\hyperref[def:Dn]{p.~\pageref*{def:Dn}}}, scales lemma\\
+$\eta=N^{-j}$ & the size factor of the squares removed to destroy a contact & \mbox{\cref{sec:scales}} & \mbox{\hyperref[def:Dn]{p.~\pageref*{def:Dn}}}, scales lemma\\
+$A$, $S$, $e$ (in the tests) & the closure of $D^{+3}\setminus B$, a set of squares of level $n$ in it, and a side on $\partial B$ & \mbox{\cref{sec:scales}} & \mbox{\hyperref[def:tests]{p.~\pageref*{def:tests}}}, Tests 1 and 2\\
+$Q'$, $U'$, $P_1'$, $P_2'$ & a small square of $H$ and the copy of the experiment inside it & \mbox{\cref{sec:bound}} & \mbox{\hyperref[def:copy]{p.~\pageref*{def:copy}}}, insertion\\
+$J_1$, $J_2$, $\varepsilon$, $d$, $e$ & strips with their terminals joining the copy to the ports, their separation, and their level bounds & \mbox{\cref{sec:bound}} & \mbox{\hyperref[def:eps]{p.~\pageref*{def:eps}}}, insertion\\
+$I_D^M$, $Z_D$ & access up to level $M$; the event forced by one insertion & \mbox{\cref{sec:bound}} & \mbox{\hyperref[def:ZD]{p.~\pageref*{def:ZD}}}, proof of the bound\\
+$h_\ast$ & the conditional probability of $G_Q^c$ given the exterior marks & \mbox{\cref{sec:bound}} & \mbox{\hyperref[def:hstar]{p.~\pageref*{def:hstar}}}, lower bound\\
+$\lambda$, $d'$ & the size cutoff $N^{-d'}$ for marks outside the copy & \mbox{\cref{sec:bound}} & \mbox{\hyperref[def:lam]{p.~\pageref*{def:lam}}}, lower bound\\
+$\beta$, $\omega$, $m'$ & the background marks, the marks inside the copy, and the relative level $M-n-d$ & \mbox{\cref{sec:bound}} & \mbox{\hyperref[def:background]{p.~\pageref*{def:background}}}, lower bound\\
+$E$, $A$ (in \cref{sec:bound}) & the copy separates at level $m'$; the background is small and does not join the terminals & \mbox{\cref{sec:bound}} & \mbox{\hyperref[def:background]{p.~\pageref*{def:background}}}, lower bound\\
+$L$, $c$ & the number of marks forced, and the constant $\min(p,q)^L/2$ & \mbox{\cref{sec:bound}} & \mbox{\hyperref[def:L]{p.~\pageref*{def:L}}}, lower bound\\
+$\mathcal N$ & the number of contacts on $G_Q^c$ & \mbox{\cref{sec:erase}} & \mbox{\hyperref[def:Ncal]{p.~\pageref*{def:Ncal}}}, first step\\
+$R$, $u$ (in \cref{sec:erase}) & a compact square in $V$ holding exactly one contact with probability $u$ & \mbox{\cref{sec:erase}} & \mbox{\hyperref[def:R]{p.~\pageref*{def:R}}}, second step\\
+$K$, $E_{n,D}$, $L_0$, $Y_n$ & a bound for $W_n$, the event located at $D$, the number of marks removed, and the event after removal & \mbox{\cref{sec:erase}} & \mbox{\hyperref[def:K]{p.~\pageref*{def:K}}}, second step\\
+$k$, $t$, $S$, frame & a level, the mesh $N^{-k}$, a $4\times4$ block of squares around a contact, and the squares touching it & \mbox{\cref{sec:proofsep}} & \mbox{\hyperref[def:S]{p.~\pageref*{def:S}}}, localisation\\
+$t'$, $J_i$, $\xi$ & the mesh after scaling, the strip with its terminal, and a small distance & \mbox{\cref{sec:proofsep}} & \mbox{\hyperref[def:scaled]{p.~\pageref*{def:scaled}}}, transport\\
+$Q_1$, $C_\ast$ & a unit square surrounded by removed squares, and the cluster of those squares & \mbox{\cref{sec:carpet}} & \mbox{\hyperref[def:Cstar]{p.~\pageref*{def:Cstar}}}, set-up\\
+$Q_0$, $J$, $\Omega$ & a square inside $Q_1$, the image of $J_m$, and $\operatorname{int}Q_1\setminus\cl{C_\ast}$ & \mbox{\cref{sec:carpet}} & \mbox{\hyperref[def:Qzero]{p.~\pageref*{def:Qzero}}}, an open region\\
+$O$, $\Sq$, $M$ (in \cref{sec:carpet}) & a component of $\Omega$, the sphere, and the continuum $\cl{C_\ast}\cup(\Sq\setminus\operatorname{int}Q_1)$ & \mbox{\cref{sec:carpet}} & \mbox{\hyperref[def:O]{p.~\pageref*{def:O}}}, definition\\
+$\Fill(C)$, $\mathcal F_i$ & the closure of a cluster with its holes filled; the maximal such sets & \mbox{\cref{sec:carpet}} & \mbox{\hyperref[def:Fill]{p.~\pageref*{def:Fill}}}, definition\\
+$\Sigma$, $\pi$, $Z$ & the quotient sphere, the quotient map, and the countably many image points & \mbox{\cref{sec:carpet}} & \mbox{\hyperref[def:Sigma]{p.~\pageref*{def:Sigma}}}, Moore quotient\\
+$\mathsf C$, $v$, $X$ & a standard carpet, a small translation, and the carpet $\pi^{-1}(\mathsf C+v)$ & \mbox{\cref{sec:carpet}} & \mbox{\hyperref[def:carpet]{p.~\pageref*{def:carpet}}}, definition\\
+$\theta$, $Z_n$ & the probability of containing a carpet; the number of kept squares of level $n$ & \mbox{\cref{sec:carpet}} & \mbox{\hyperref[def:theta]{p.~\pageref*{def:theta}}}, last step\\
+$m$, $n$ (in \cref{sec:num}) & the depth of a sample and the threshold level & \mbox{\cref{sec:num}} & \mbox{\hyperref[def:num]{p.~\pageref*{def:num}}}, experiment\\
+\end{longtable}
+}
+
+\end{document}
