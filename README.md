@@ -9,3 +9,16 @@ In planar fractal percolation every square is cut into N² squares, each kept wi
 Paper: [fractal-percolation-separation.pdf](fractal-percolation-separation.pdf)
 
 DOI: [10.5281/zenodo.25641015](https://doi.org/10.5281/zenodo.25641015)
+
+## Code
+
+`code/simulate.py` draws the sample pictures and computes the gap data in `data/gaps.csv`.
+
+```
+pip install -r requirements.txt
+python code/simulate.py out
+```
+
+The run takes about six minutes on a Mac mini and writes `gaps.csv`, `gaps.pdf` and the sample pictures to `out/`.
+A run with numpy 2.0.2, scipy 1.13.1, matplotlib 3.9.4 and Pillow 11.3.0 reproduced `data/gaps.csv` and the
+sample pictures byte for byte.
